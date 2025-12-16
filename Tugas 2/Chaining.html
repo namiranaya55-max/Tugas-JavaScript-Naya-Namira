@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tugas 5 – jQuery Chaining dengan Button</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    #notif {
+      width: 320px;
+      padding: 15px;
+      margin-top: 20px;
+      display: none;
+      color: #fff;
+      border-radius: 6px;
+      font-family: Arial, sans-serif;
+    }
+
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+      background: lightgreen;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<button id="btnNotif">Tampilkan Notifikasi</button>
+
+<div id="notif">⚠️ Data berhasil disimpan!</div>
+
+<script>
+  $(document).ready(function () {
+    $("#btnNotif").click(function () {
+      $("#notif")
+        .stop(true, true)                // hentikan animasi sebelumnya
+        .css("background-color", "#007BFF") // ubah warna
+        .fadeIn(400)                     // fade in
+        .slideDown(400)                  // slide down
+        .delay(3000)                     // tunggu 3 detik
+        .slideUp(400)                    // slide up
+        .fadeOut(400);                   // fade out
+    });
+  });
+</script>
+
+</body>
+</html>

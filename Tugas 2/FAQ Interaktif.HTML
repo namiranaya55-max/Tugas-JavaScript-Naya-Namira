@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ Interaktif</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .pertanyaan {
+            cursor: pointer;
+            padding: 10px;
+            background-color: #f2f2f2;
+            margin-top: 5px;
+        }
+        .jawaban {
+            display: none;
+            padding: 10px;
+            border-left: 3px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>FAQ (Frequently Asked Questions)</h2>
+
+    <div class="pertanyaan">1. Apa itu jQuery?</div>
+    <div class="jawaban">jQuery adalah library JavaScript untuk mempermudah manipulasi DOM.</div>
+
+    <div class="pertanyaan">2. Apa fungsi jQuery?</div>
+    <div class="jawaban">Untuk memudahkan event handling, animasi, dan AJAX.</div>
+
+    <div class="pertanyaan">3. Apa itu DOM?</div>
+    <div class="jawaban">DOM adalah representasi struktur HTML dalam bentuk objek.</div>
+
+    <div class="pertanyaan">4. Apa perbedaan JavaScript dan jQuery?</div>
+    <div class="jawaban">jQuery adalah library, JavaScript adalah bahasa pemrograman.</div>
+
+    <div class="pertanyaan">5. Apakah jQuery masih digunakan?</div>
+    <div class="jawaban">Masih digunakan, terutama di proyek lama dan sederhana.</div>
+
+    <script>
+        $(document).ready(function() {
+
+            // Klik untuk tampil/sembunyikan jawaban
+            $(".pertanyaan").click(function() {
+                $(this).next(".jawaban").toggle();
+            });
+
+            // Hover efek warna
+            $(".pertanyaan").hover(
+                function() {
+                    $(this).css("background-color", "lightblue");
+                },
+                function() {
+                    $(this).css("background-color", "#f2f2f2");
+                }
+            );
+
+        });
+    </script>
+
+</body>
+</html>

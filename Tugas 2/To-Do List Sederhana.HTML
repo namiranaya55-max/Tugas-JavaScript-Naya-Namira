@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List Sederhana</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        button {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>To-Do List</h2>
+
+    <input type="text" id="inputTodo" placeholder="Masukkan kegiatan">
+    <br>
+
+    <button onclick="tambahTodo()">Tambah</button>
+    <button onclick="hapusTerakhir()">Hapus Terakhir</button>
+
+    <ul id="listTodo"></ul>
+
+    <script>
+        function tambahTodo() {
+            var input = document.getElementById("inputTodo");
+            var teks = input.value;
+
+            if (teks === "") {
+                alert("Input tidak boleh kosong!");
+                return;
+            }
+
+            // Membuat elemen <li>
+            var li = document.createElement("li");
+            li.innerHTML = teks;
+
+            // Menambahkan <li> ke <ul>
+            document.getElementById("listTodo").appendChild(li);
+
+            // Mengosongkan input
+            input.value = "";
+        }
+
+        function hapusTerakhir() {
+            var ul = document.getElementById("listTodo");
+
+            if (ul.lastChild) {
+                ul.removeChild(ul.lastChild);
+            } else {
+                alert("Tidak ada item untuk dihapus!");
+            }
+        }
+    </script>
+
+</body>
+</html>

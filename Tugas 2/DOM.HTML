@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Biodata Mahasiswa</title>
+    <style>
+        #biodata {
+            border: 1px solid #333;
+            padding: 15px;
+            width: 300px;
+        }
+        img {
+            width: 150px;
+            height: auto;
+        }
+        button {
+            margin: 5px 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Biodata Mahasiswa</h2>
+
+    <div id="biodata">
+        <p id="nama">Nama: Andi Pratama</p>
+        <p id="nim">NIM: 12345678</p>
+        <p id="prodi">Program Studi: Teknik Informatika</p>
+        <img id="foto" src="foto1.jpg" alt="Foto Profil">
+    </div>
+
+    <br>
+
+    <button onclick="ubahNama()">Ubah Nama</button>
+    <button onclick="ubahProdi()">Ubah Program Studi</button>
+    <button onclick="gantiFoto()">Ganti Foto</button>
+    <button onclick="sembunyikan()">Sembunyikan Biodata</button>
+    <button onclick="tampilkan()">Tampilkan Biodata</button>
+
+    <script>
+        function ubahNama() {
+            document.getElementById("nama").innerHTML = "Nama: Budi Santoso";
+        }
+
+        function ubahProdi() {
+            document.getElementById("prodi").innerHTML = "Program Studi: Sistem Informasi";
+        }
+
+        function gantiFoto() {
+            document.getElementById("foto").setAttribute("src", "foto2.jpg");
+        }
+
+        function sembunyikan() {
+            document.getElementById("biodata").style.display = "none";
+        }
+
+        function tampilkan() {
+            document.getElementById("biodata").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
